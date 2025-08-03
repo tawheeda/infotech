@@ -1,0 +1,597 @@
+/* General Body and HTML Reset */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background-color: #f4f4f4;
+    color: #333;
+    line-height: 1.6;
+}
+
+:root {
+    --primary-color: #0056b3; /* A shade of blue for main actions */
+    --secondary-color: #004494; /* A darker shade for hover effects */
+    --text-color: #333;
+    --background-light: #f9f9f9;
+    --border-color: #ddd;
+    --link-color: #007bff;
+}
+
+/* Header and Navigation */
+header {
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    padding: 15px 0;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    height: 50px;
+    margin-right: 10px;
+}
+
+.logo h1 {
+    font-size: 1.8em;
+    color: var(--primary-color);
+    margin: 0;
+}
+
+.nav-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+.nav-links li {
+    position: relative;
+    margin-left: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: bold;
+    padding: 10px 0;
+    display: block;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--primary-color);
+}
+
+/* Dropdown Menu */
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    background-color: #ffffff;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    min-width: 200px;
+    z-index: 1;
+    list-style: none;
+    padding: 10px 0;
+    border-radius: 5px;
+    top: 100%; /* Position below the parent link */
+    left: 50%; /* Center dropdown relative to parent */
+    transform: translateX(-50%);
+    white-space: nowrap; /* Prevent text wrapping */
+}
+
+.dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+.dropdown-menu li {
+    margin: 0;
+}
+
+.dropdown-menu a {
+    color: var(--text-color);
+    padding: 12px 20px;
+    text-decoration: none;
+    display: block;
+    text-align: left;
+    transition: background-color 0.3s ease;
+}
+
+.dropdown-menu a:hover,
+.dropdown-menu li.active a {
+    background-color: #f1f1f1;
+    color: var(--primary-color);
+}
+
+/* Main Content Sections */
+main {
+    padding-top: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section {
+    background-color: #ffffff;
+    padding: 40px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.section h2, .section h3 {
+    color: var(--primary-color);
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.section p {
+    text-align: center;
+    margin-bottom: 20px;
+    color: var(--text-color);
+    max-width: 900px; /* Limit paragraph width for readability */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Hero Section Specifics */
+.hero {
+    /* Corrected background with the new image URL */
+    background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), url('bg.png') no-repeat center center/cover;
+    color: white; /* Keep text color white for contrast against the dark overlay */
+    padding: 100px 20px; /* Padding inside the hero section */
+    border-radius: 8px;
+    margin-bottom: 20px;
+    min-height: 500px; /* Ensures enough height for vertical centering */
+
+    /* Removed Flexbox here to use margin: auto on hero-content directly, as discussed */
+    /* display: flex; */
+    /* justify-content: center; */
+    /* align-items: center; */
+}
+
+/* Ensure the hero-content background is slightly transparent white and centered as before */
+.hero-content {
+    max-width: 800px; /* Constrains the width of the content box */
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center; /* Centers text and inline/inline-block children within hero-content */
+
+    /* --- ADDED/MODIFIED FOR CENTERING AND WHITE BACKGROUND --- */
+    background-color: rgba(255, 255, 255, 0.8); /* Changed to slightly transparent white */
+    margin: 0 auto; /* This centers the block element horizontally */
+    /* --- END ADDED/MODIFIED --- */
+}
+
+/* Text colors remain dark for readability on the white .hero-content background */
+.hero-content h1 {
+    color: var(--text-color);
+    font-size: 3em;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    color: var(--text-color);
+    font-size: 1.2em;
+    max-width: 800px;
+    margin: 0 auto 30px auto;
+}
+
+
+/* Call to Action Buttons */
+.cta-button {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.cta-button:hover {
+    background-color: var(--secondary-color);
+    transform: translateY(-2px);
+}
+
+.secondary-button {
+    background-color: #6c757d; /* A neutral color */
+    margin-left: 15px;
+}
+
+.secondary-button:hover {
+    background-color: #5a6268;
+}
+
+.cta-section {
+    text-align: center;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 50px 20px;
+    border-radius: 8px;
+}
+
+.cta-section h2 {
+    color: white;
+}
+
+.cta-section p {
+    color: #eee;
+}
+
+.cta-section .cta-button {
+    background-color: #28a745; /* A distinct color for CTA */
+    padding: 15px 30px;
+    font-size: 1.1em;
+}
+
+.cta-section .cta-button:hover {
+    background-color: #218838;
+}
+
+/* Service Grid Layout */
+.service-grid, .client-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+    padding: 0 20px;
+}
+
+.service-item, .client-item {
+    background-color: var(--background-light);
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.service-item h3 {
+    color: var(--primary-color);
+    font-size: 1.4em;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.service-item h3 a {
+    text-decoration: none;
+    color: var(--primary-color);
+}
+
+.service-item h3 a:hover {
+    text-decoration: underline;
+}
+
+.service-item i.fas {
+    font-size: 2.5em;
+    color: var(--secondary-color);
+    margin-bottom: 15px;
+}
+
+.service-item p {
+    font-size: 0.95em;
+    color: #555;
+}
+
+.client-item {
+    font-weight: bold;
+    font-size: 1.1em;
+    padding: 20px;
+    background-color: #e9ecef;
+    border: 1px solid #dee2e6;
+}
+
+/* Contact Page Specifics */
+.contact-content-wrapper {
+    display: flex;
+    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+    gap: 30px;
+    justify-content: center;
+    padding: 0 20px;
+}
+
+.contact-info-block, .contact-form-block {
+    flex: 1; /* Allows blocks to grow and shrink */
+    min-width: 300px; /* Minimum width before wrapping */
+    background-color: var(--background-light);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.contact-info-block h3, .contact-form-block h3 {
+    text-align: left;
+    margin-bottom: 20px;
+    color: var(--primary-color);
+    font-size: 1.5em;
+}
+
+.contact-details p {
+    text-align: left;
+    margin-bottom: 10px;
+    color: var(--text-color);
+}
+
+.contact-details p i.fas {
+    margin-right: 10px;
+    color: var(--secondary-color);
+}
+
+.contact-details a {
+    color: var(--link-color);
+    text-decoration: none;
+}
+
+.contact-details a:hover {
+    text-decoration: underline;
+}
+
+.map-heading {
+    margin-top: 30px;
+}
+
+.map-container {
+    width: 100%;
+    height: 350px; /* Fixed height for consistency */
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+.map-container iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* Contact Form Styles */
+.contact-form .form-group {
+    margin-bottom: 20px;
+}
+
+.contact-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+    width: calc(100% - 20px); /* Account for padding */
+    padding: 12px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    font-size: 1em;
+    color: var(--text-color);
+}
+
+.contact-form textarea {
+    resize: vertical; /* Allow vertical resizing only */
+    min-height: 120px;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 5px rgba(0, 86, 179, 0.3);
+}
+
+.contact-form .cta-button {
+    width: 100%;
+    text-align: center;
+    padding: 15px;
+    font-size: 1.1em;
+}
+
+
+/* Footer */
+footer {
+    background-color: var(--primary-color);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+    border-top: 1px solid var(--secondary-color);
+    font-size: 0.9em;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        width: 100%;
+        margin-top: 15px;
+    }
+
+    .nav-links li {
+        margin: 0;
+        width: 100%;
+    }
+
+    .nav-links a {
+        padding: 10px 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .dropdown-menu {
+        position: static; /* Allows dropdown to flow within the document */
+        width: 100%;
+        box-shadow: none;
+        border-radius: 0;
+        background-color: #f8f8f8;
+        padding-left: 20px; /* Indent dropdown items */
+        transform: translateX(0);
+    }
+
+    .dropdown-menu a {
+        padding: 10px 30px; /* Further indent */
+    }
+
+    /* Adjusted for better responsiveness of hero content */
+    .hero-content h1 {
+        font-size: 2.2em;
+    }
+
+    .hero-content p {
+        font-size: 1em;
+    }
+
+    .cta-button {
+        padding: 10px 20px;
+    }
+
+    .service-grid, .client-grid {
+        grid-template-columns: 1fr;
+        padding: 0; /* Remove horizontal padding */
+    }
+
+    .section {
+        padding: 25px;
+    }
+
+    .contact-content-wrapper {
+        flex-direction: column;
+    }
+
+    .contact-info-block, .contact-form-block {
+        min-width: unset; /* Remove min-width to allow full flexibility */
+    }
+}
+
+/* Modal (Pop-up) Styles */
+.modal {
+    display: none; /* Hidden by default. JavaScript will change this to 'flex' when shown. */
+    position: fixed; /* Stay in place */
+    z-index: 1000; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgba(0,0,0,0.7); /* Black w/ opacity */
+}
+
+/* Class to show the modal with flex centering */
+.modal.show {
+    display: flex; /* Use flexbox for centering when active */
+    justify-content: center; /* Center horizontally */
+    align-items: center; /* Center vertically */
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: auto; /* Auto margin for centering */
+    padding: 30px;
+    border: 1px solid #888;
+    width: 80%; /* Could be more specific, e.g., 500px */
+    max-width: 500px; /* Max width for larger screens */
+    box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2), 0 6px 20px 0 rgba(0,0,0,0.19);
+    animation-name: animatetop;
+    animation-duration: 0.4s;
+    border-radius: 8px;
+    text-align: center;
+    position: relative; /* Needed for close button positioning */
+}
+
+/* Add Animation */
+@keyframes animatetop {
+    from {top: -300px; opacity: 0}
+    to {top: 0; opacity: 1}
+}
+
+.modal-content h2 {
+    color: #333;
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 1.8em;
+}
+
+.modal-content h2 .fas {
+    margin-right: 10px;
+    color: #4CAF50; /* Green for success */
+}
+
+#errorModal .modal-content h2 .fas {
+    color: #f44336; /* Red for error */
+}
+
+
+.modal-content p {
+    font-size: 1.1em;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    color: #555;
+}
+
+.close-button {
+    color: #aaa;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: black;
+    text-decoration: none;
+}
+
+.modal-button {
+    background-color: var(--primary-color); /* Assuming you have this CSS variable */
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+}
+
+.modal-button:hover {
+    background-color: var(--secondary-color); /* Assuming you have this CSS variable */
+}
+
+/* Responsive adjustments for modal */
+@media (max-width: 768px) {
+    .modal-content {
+        width: 95%;
+        padding: 20px;
+    }
+    .modal-content h2 {
+        font-size: 1.5em;
+    }
+    .modal-content p {
+        font-size: 1em;
+    }
+}
